@@ -1,0 +1,59 @@
+<div class="products-page">
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Discover Products</h1>
+      <p class="subtitle">Browse categories and add items to your cart.</p>
+    </div>
+    <mat-form-field appearance="outline" class="hero-filter">
+      <mat-label>Category</mat-label>
+      <mat-select [formControl]="categoryControl" (selectionChange)="onCategoryChange($event)">
+        <mat-option [value]="''">All Categories</mat-option>
+        <mat-option *ngFor="let cat of categories$ | async" [value]="cat.slug">
+          {{ cat.name }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </section>
+
+  <div class="products-grid skeleton-grid" *ngIf="loading$ | async">
+    <div class="skeleton-card" *ngFor="let i of [1,2,3,4,5,6]">
+      <div class="skeleton-image"></div>
+      <div class="skeleton-line title"></div>
+      <div class="skeleton-line short"></div>
+      <div class="skeleton-line price"></div>
+    </div>
+  </div>
+
+  <div class="products-grid" *ngIf="!(loading$ | async)">
+    <mat-card *ngFor="let product of (products$ | async) || []" class="product-card">
+      <img mat-card-image [src]="product.thumbnail" [alt]="product.title" />
+      <mat-card-header>
+        <mat-card-title>{{ product.title }}</mat-card-title>
+        <mat-card-subtitle>{{ product.category | titlecase }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p class="description">{{ product.description }}</p>
+        <div class="price">$ {{ product.price | number: '1.2-2' }}</div>
+      </mat-card-content>
+      <mat-card-actions>
+        <button mat-raised-button color="primary" (click)="addToCart(product)">
+          Add to Cart
+        </button>
+      </mat-card-actions>
+    </mat-card>
+
+    <div class="no-products" *ngIf="(products$ | async)?.length === 0">
+      No products in this category.
+    </div>
+  </div>
+
+  <mat-paginator
+    #paginator
+    [length]="totalProducts"
+    [pageSize]="pageSize"
+    [pageSizeOptions]="[10, 20, 30]"
+    [pageIndex]="pageIndex"
+    (page)="handlePageEvent($event)"
+    *ngIf="totalProducts > 0 && !(loading$ | async)"
+  ></mat-paginator>
+</div>

@@ -1,0 +1,54 @@
+<div class="cart-container">
+  <h1>Shopping Cart</h1>
+
+  @if (cartItems$ | async; as items) {
+    <div class="cart-content">
+      <mat-card *ngFor="let item of items" class="cart-item">
+        <div class="item-row">
+          <img [src]="item.thumbnail" [alt]="item.title" class="item-image" />
+          <div class="item-details">
+            <h3>{{ item.title }}</h3>
+            <p class="price">$ {{ item.price }}</p>
+          </div>
+          <div class="quantity-section">
+            <button
+              mat-icon-button
+              color="primary"
+              (click)="updateQuantity(item.id, item.quantity - 1)"
+              [disabled]="item.quantity <= 1"
+            >
+              <mat-icon>remove</mat-icon>
+            </button>
+            <span class="quantity">{{ item.quantity }}</span>
+            <button
+              mat-icon-button
+              color="primary"
+              (click)="updateQuantity(item.id, item.quantity + 1)"
+            >
+              <mat-icon>add</mat-icon>
+            </button>
+          </div>
+          <div class="total-price">$ {{ item.price * item.quantity }}</div>
+          <button mat-icon-button color="warn" (click)="removeItem(item.id)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </mat-card>
+
+      <div class="cart-summary">
+        <h2>Total Items: {{ totalItems$ | async }}</h2>
+        <h1>Total: $ {{ totalPrice$ | async }}</h1>
+        <button mat-raised-button color="primary" class="checkout-btn" routerLink="/checkout">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+  } @else {
+    <div class="empty-cart">
+      <mat-icon style="font-size: 64px; width: 64px; height: 64px">shopping_cart</mat-icon>
+      <h2>Your cart is empty</h2>
+      <p>Add some products to get started</p>
+      <button mat-raised-button color="primary" routerLink="/products">Shop Now</button>
+    </div>
+  }
+</div>

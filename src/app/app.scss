@@ -1,0 +1,20 @@
+:host {
+  display: block;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+  padding-top: 80px;
+  min-height: 100vh;
+  transition: background-color 150ms ease;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 16px 12px 32px;
+    padding-top: 72px;
+  }
+}
+

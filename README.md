@@ -1,59 +1,78 @@
-# ECommerceApp
+# Angular E-Commerce App (Interview Task)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.3.
+Angular e-commerce app with **Login**, **Products** (category filter + pagination), **Cart** (NgRx), and **Checkout**. Uses DummyJSON APIs and Angular Material.
 
-## Development server
+## Must-have features (implemented)
 
-To start a local development server, run:
+1. **Login** → `dummyjson.com/auth/login` → JWT stored in `localStorage` → Error handling + loading
+2. **Home / Products** → Product list, category filter, pagination (DummyJSON products API)
+3. **Add to Cart** → NgRx store → Cart count in header (with bounce animation)
+4. **Checkout** → Cart items list + total price
+5. **Clean structure** → `core/`, `shared/`, `features/`, `store/`
 
-```bash
-ng serve
-```
+## UI enhancements
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- **Glassmorphism navbar** – fixed, blur, cart counter bounce on update
+- **3D tilt product cards** – CSS hover tilt
+- **Gradient hero** – products page hero section
+- **Neumorphism** – cart and checkout cards (soft shadows)
+- **Skeleton loading** – product grid skeleton while loading
+- **150ms transitions** – global smooth transitions
+- **Dark / Light theme** – toggle in navbar, persisted in `localStorage`
+- **Mobile-first** – responsive layout and touch-friendly
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## Run the app
 
 ```bash
-ng build
+npm install
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Open `http://localhost:4200`. Default route redirects to `/products` (login required).
 
-## Running unit tests
+**Demo login (DummyJSON):**  
+Username: `kminchelle`  
+Password: `0lelplR`
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Git setup commands
 
 ```bash
-ng test
+git init
+git add .
+git commit -m "feat: Angular e-commerce app - login, products, cart, checkout, NgRx, Material"
+git branch -M main
+git remote add origin <YOUR_REPO_URL>
+git push -u origin main
 ```
 
-## Running end-to-end tests
+## Project structure
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
+```
+src/app/
+├── core/                 # Guards, services (auth, theme, product)
+├── shared/               # Navbar, shared Material modules
+├── features/
+│   ├── auth/             # Login, Signup (lazy)
+│   ├── products/         # Product list, filters, pagination (lazy)
+│   ├── cart/             # Cart page (lazy)
+│   └── checkout/         # Checkout page (lazy)
+├── store/                # NgRx: cart actions, reducer, selectors
+├── app.module.ts
+├── app-routing.module.ts
+└── app.component (App)
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Why this architecture?
 
-## Additional Resources
+- **Feature modules** – Each feature (auth, products, cart, checkout) is a lazy-loaded module so the app stays focused and initial bundle smaller.
+- **Core** – Singleton services (auth, product API, theme) and guards live in `core/` so they are easy to find and test.
+- **NgRx for cart** – Cart state is global and needed in header (count) and multiple pages; NgRx keeps it predictable and the header updates automatically via selectors.
+- **Auth guard** – Protected routes use a single guard that checks `localStorage` token and redirects to login when needed.
+- **Material + custom CSS** – Material gives consistent form/card/button UX; custom SCSS adds glassmorphism, neumorphism, and theme variables for dark/light and 150ms transitions.
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Tech stack
+
+- Angular 21, RxJS
+- Angular Material (mat-form-field, mat-card, mat-button, mat-select, mat-paginator, etc.)
+- NgRx (Store, StoreDevtools)
+- DummyJSON (auth + products APIs)

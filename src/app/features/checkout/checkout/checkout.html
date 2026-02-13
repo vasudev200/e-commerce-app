@@ -1,0 +1,51 @@
+<div class="checkout-container">
+  <h1>Checkout</h1>
+
+  @if (cartItems$ | async; as items) {
+    @if (items.length > 0) {
+      <div class="checkout-content">
+        <mat-card class="summary-card">
+          <mat-card-title>Order Summary</mat-card-title>
+          <mat-card-content>
+            <p>Total Items: {{ totalItems$ | async }}</p>
+            <h2>Total: $ {{ totalPrice$ | async }}</h2>
+          </mat-card-content>
+        </mat-card>
+
+        <div class="items-list">
+          <mat-card *ngFor="let item of items" class="checkout-item">
+            <div class="item-row">
+              <img [src]="item.thumbnail" [alt]="item.title" class="item-image" />
+              <div class="item-details">
+                <h3>{{ item.title }}</h3>
+                <p>Quantity: {{ item.quantity }}</p>
+                <p>Unit Price: $ {{ item.price }}</p>
+                <p class="line-total">
+                  Line Total: $ {{ item.price * item.quantity }}
+                </p>
+              </div>
+            </div>
+          </mat-card>
+        </div>
+
+        <button
+          mat-raised-button
+          color="primary"
+          class="place-order-btn"
+          (click)="placeOrder()"
+        >
+          Place Order
+        </button>
+      </div>
+    } @else {
+      <div class="empty-checkout">
+        <h2>No items in cart</h2>
+        <p>Add some products before checking out.</p>
+        <button mat-raised-button color="primary" routerLink="/products">
+          Back to Products
+        </button>
+      </div>
+    }
+  }
+</div>
+

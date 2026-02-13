@@ -1,1 +1,51 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+
+html {
+  height: 100%;
+  @include mat.theme((
+    color: (primary: mat.$azure-palette, tertiary: mat.$blue-palette),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+body {
+  color-scheme: light;
+  background: #f5f7fb;
+  color: #1a1a1a;
+  font: var(--mat-sys-body-medium);
+  margin: 0;
+  height: 100%;
+}
+
+body.dark-theme {
+  background: #121212;
+  color: #e4e4e4;
+}
+
+body.dark-theme mat-card {
+  background: #1e1e1e;
+  color: #e4e4e4;
+}
+
+body.dark-theme mat-card-title,
+body.dark-theme mat-card-subtitle,
+body.dark-theme .mat-mdc-card-title,
+body.dark-theme .mat-mdc-card-subtitle {
+  color: #e4e4e4 !important;
+}
+
+body.dark-theme .mat-mdc-card-subtitle {
+  color: #b0b0b0 !important;
+}
+
+// Toast styles
+.success-toast {
+  background-color: #4caf50 !important;
+  color: white !important;
+}
+
+.error-toast {
+  background-color: #f44336 !important;
+  color: white !important;
+}
